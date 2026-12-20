@@ -17,9 +17,19 @@ func InitDB() *gorm.DB {
 	user := os.Getenv("DB_USER")
 	password := os.Getenv("DB_PASSWORD")
 	dbname := os.Getenv("DB_NAME")
+	sslmode := os.Getenv("DB_SSLMODE")
 
-	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=require TimeZone=Asia/Jakarta",
-		host, user, password, dbname, port)
+	for key, value := range map[string]string{
+		"DB_HOST": host, "DB_PORT": port, "DB_USER": user,
+		"DB_PASSWORD": password, "DB_NAME": dbname, "DB_SSLMODE": sslmode,
+	} {
+		if value == "" {
+			log.Fatalf("%s environment variable is required", key)
+		}
+	}
+
+	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=%s TimeZone=Asia/Jakarta",
+		host, user, password, dbname, port, sslmode)
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
@@ -49,11 +59,4 @@ func InitDB() *gorm.DB {
 
 
 	return db
-}
-
-func getEnv(key, defaultValue string) string {
-	if value := os.Getenv(key); value != "" {
-		return value
-	}
-	return defaultValue
 }

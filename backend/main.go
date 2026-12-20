@@ -26,10 +26,12 @@ func main() {
 	// Setup routes
 	r := routes.SetupRoutes(db, hub)
 
-	// Get port from environment or use default
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "8080"
+		log.Fatal("PORT environment variable is required")
+	}
+	if os.Getenv("JWT_SECRET") == "" {
+		log.Fatal("JWT_SECRET environment variable is required")
 	}
 
 	log.Printf("Server starting on port %s", port)

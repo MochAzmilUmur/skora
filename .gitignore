@@ -19,3 +19,7 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+PROGRESS_REPORT_20_APRIL_2025.md
+schema.sql
+migrate.sql

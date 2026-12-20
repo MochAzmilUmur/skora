@@ -1,7 +1,4 @@
 FROM postgres:15-alpine
 
-ENV POSTGRES_DB=mydb
-ENV POSTGRES_USER=postgres
-ENV POSTGRES_PASSWORD=password
-
+# Kredensial database diberikan saat runtime melalui environment (.env / secret manager).
 EXPOSE 5432
